@@ -59,6 +59,11 @@ class TestParsePhone(unittest.TestCase):
             {"valid": False, "formatted": None},
         )
 
+    def test_reject_repeated_hyphens(self):
+        self.assertEqual(
+            parse_phone("0---77-1234567"),
+            {"valid": False, "formatted": None},
+        )
 
 if __name__ == "__main__":
     unittest.main()
