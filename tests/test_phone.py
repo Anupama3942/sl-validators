@@ -64,6 +64,37 @@ class TestParsePhone(unittest.TestCase):
             parse_phone("0---77-1234567"),
             {"valid": False, "formatted": None},
         )
+        
+    def test_reject_mixed_repeated_separators(self):
+        self.assertEqual(
+            parse_phone("0- -77-1234567"),
+            {"valid": False, "formatted": None},
+        )
 
+    def test_reject_leading_and_trailing_hyphens(self):
+        for number in ("-0771234567", "0771234567-"):
+            with self.subTest(number=number):
+                self.assertEqual(
+                    parse_phone(number),
+                    {"valid": False, "formatted": None},
+                )
+
+    def test_accept_supported_formats(self):
+        numbers = (
+            "0771234567",
+            "077-1234567",
+            "077 123 4567",
+            "+94771234567",
+            "+94 77 123 4567",
+            "94771234567",
+        )
+
+        for number in numbers:
+            with self.subTest(number=number):
+                self.assertEqual(
+                    parse_phone(number),
+                    {"valid": True, "formatted": "+94 77 123 4567"},
+                )
+    
 if __name__ == "__main__":
     unittest.main()
