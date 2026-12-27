@@ -12,6 +12,9 @@ def parse_phone(value: str) -> dict:
     """Validate and format a Sri Lankan mobile number."""
     if not isinstance(value, str):
         return {"valid": False, "formatted": None}
+    
+    if "--" in value:
+        return {"valid": False, "formatted": None}
 
     cleaned = value.replace(" ", "").replace("-", "")
 
