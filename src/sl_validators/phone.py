@@ -13,8 +13,15 @@ def parse_phone(value: str) -> dict:
     if not isinstance(value, str):
         return {"valid": False, "formatted": None}
     
-    if "--" in value:
-        return {"valid": False, "formatted": None}
+    for index, character in enumerate(value):
+        if character in " -":
+            if (
+                index == 0
+                or index == len(value) - 1
+                or not value[index - 1].isdigit()
+                or not value[index + 1].isdigit()
+            ):
+                return {"valid": False, "formatted": None}
 
     cleaned = value.replace(" ", "").replace("-", "")
 
