@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sl-validators"
+version = "0.1.0"
+description = "Validation and parsing tools for Sri Lankan data formats"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+where = ["src"]
